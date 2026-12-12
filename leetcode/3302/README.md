@@ -2,7 +2,7 @@
 
 ## Problem
 
-- [3302. Find the Lexicographically Smallest Valid Sequence](https://leetcode.com/problems/smallest-divisible-digit-product-i)
+- [3302. Find the Lexicographically Smallest Valid Sequence](https://leetcode.com/problems/find-the-lexicographically-smallest-valid-sequence)
 
 ## Solution
 
