@@ -2,18 +2,24 @@
 name: gen-leetcode
 description: LeetCode 문제 이름(예. "22. Generate Parentheses")을 받아 leetcode/<4자리 번호>/README.md 풀이 템플릿을 만들고, leetcode/README.md 테이블 맨 아래에 날짜·난이도·Topic과 함께 행을 추가한다. 사용자가 LeetCode 문제를 새로 시작하거나 풀이 파일/디렉터리를 만들어 달라고 할 때 사용.
 argument-hint: "<번호>. <문제 이름>"
-allowed-tools: Bash(python3 .claude/skills/gen-leetcode/scripts/leetcode.py *), AskUserQuestion
+allowed-tools: Bash(python3 .agents/skills/gen-leetcode/scripts/leetcode.py *), AskUserQuestion
 ---
 
 # gen-leetcode
 
 입력: `$ARGUMENTS` (예. `22. Generate Parentheses`)
 
+Claude Code, Codex, Antigravity에서 같이 쓰는 스킬이다. 원본은 `.agents/skills/gen-leetcode/`이고 `.claude/skills/gen-leetcode`는 여기로 가는 심볼릭 링크다.
+
+- 위 입력 자리가 비어 있거나 변수 이름이 그대로 보이면 사용자 메시지에서 문제 번호와 제목을 찾는다. Claude Code 말고는 이 자리를 채워 주지 않는다.
+- "사용자에게 묻는다"는 질문 도구가 있으면 그것으로(Claude Code는 AskUserQuestion), 없으면 선택지를 번호로 적어 대화로 묻는다. 답을 받기 전에는 파일을 바꾸지 않는다.
+- `search`와 `create`는 LeetCode에 접속한다. 샌드박스가 네트워크를 막아 실패하면 권한을 요청해 다시 실행한다.
+
 모든 파일 작업과 LeetCode 조회는 헬퍼 스크립트로 한다. 파일이나 테이블을 직접 편집하지 말 것.
 스크립트는 테이블 열 너비를 다시 맞춰 주기 때문에, 손으로 편집하면 정렬이 깨진다.
 
 ```bash
-python3 .claude/skills/gen-leetcode/scripts/leetcode.py <command> ...
+python3 .agents/skills/gen-leetcode/scripts/leetcode.py <command> ...
 ```
 
 | command          | 하는 일                                                                                                       |
@@ -27,7 +33,7 @@ python3 .claude/skills/gen-leetcode/scripts/leetcode.py <command> ...
 
 ### 1. 입력 확인
 
-`$ARGUMENTS`가 비어 있으면 어떤 문제인지 사용자에게 물어본다.
+입력이 비어 있으면 어떤 문제인지 사용자에게 묻는다.
 
 ### 2. 문제 확정 (오타 보정)
 
@@ -35,7 +41,7 @@ python3 .claude/skills/gen-leetcode/scripts/leetcode.py <command> ...
 
 - **번호와 제목이 모두 일치하는 후보가 있다** → 그 문제로 진행한다.
 - **오타로 판단된다**: 번호가 일치하는 후보가 있고 제목이 철자만 조금 다르다(예. `Genrate Parenthesis`). 또는 번호 없이 입력했는데 제목이 사실상 같은 후보가 하나뿐이다. → 그 문제로 진행하고, 마지막 보고에서 "`입력` → `보정된 이름`으로 보정했다"고 알린다.
-- **그 외에는 진행하지 말고 AskUserQuestion으로 물어본다.** 예를 들면:
+- **그 외에는 진행하지 말고 사용자에게 묻는다.** 예를 들면:
   - 번호가 가리키는 문제와 제목이 가리키는 문제가 다르다(예. `20. Generate Parentheses`).
   - 그럴듯한 후보가 여러 개다.
   - 후보가 없다.
@@ -45,7 +51,7 @@ python3 .claude/skills/gen-leetcode/scripts/leetcode.py <command> ...
 
 ### 3. 중복 확인
 
-`check <id>`를 실행한다. 디렉터리, README, 테이블 행 중 **하나라도** 이미 있으면 현재 상태(기존 행 내용 포함)를 보여 주고, 매번 AskUserQuestion으로 어떻게 할지 묻는다. 선택지:
+`check <id>`를 실행한다. 디렉터리, README, 테이블 행 중 **하나라도** 이미 있으면 현재 상태(기존 행 내용 포함)를 보여 주고, 매번 어떻게 할지 사용자에게 묻는다. 선택지:
 
 - 날짜만 갱신하고 행을 맨 아래로 이동 → `touch <id> --move`
 - 날짜만 갱신 (행 위치 유지) → `touch <id>`
