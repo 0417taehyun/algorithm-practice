@@ -6,18 +6,11 @@
 
 ## Solution
 
-### 1. Greedy
+### 1.
 
 ```Python
-class Solution:
-    def minChanges(self, s: str) -> int:
-        answer = 0
-        for idx in range(0, len(s), 2):
-            if s[idx] != s[idx+1]:
-                answer += 1
-        return answer
 
 ```
 
-- Time complexity is O(N).
-- Space complexity is O(1).
+- Time complexity is O().
+- Space complexity is O().
