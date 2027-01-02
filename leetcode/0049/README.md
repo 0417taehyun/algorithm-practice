@@ -29,5 +29,33 @@ class Solution:
 
 ```
 
-- Time complexity is O(NlogN).
-- Space complexity is O(N).
+> K refers the length of word
+
+- Time complexity is O(N\*KlogK).
+- Space complexity is O(N+K).
+
+### 2. Using Couting Sort
+
+```Python
+class Solution:
+    def groupAnagrams(self, strs: list[str]) -> list[list[str]]:
+        size = ord("z")-ord("a")+1
+        anagrams = {}
+        for word in strs:
+            counter = [0] * size
+            for character in word:
+                counter[ord(character)-ord("a")] += 1
+
+            key = tuple(counter)
+            if key not in anagrams:
+                anagrams[key] = []
+            anagrams[key].append(word)
+
+        return [group for group in anagrams.values()]
+
+```
+
+> K refers the length of word
+
+- Time complexity is O(N\*K).
+- Space complexity is O(N+K).
